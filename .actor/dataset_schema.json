@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "recordType",
+                    "role",
+                    "url",
+                    "statusCode",
+                    "title",
+                    "wordCount",
+                    "h2Count",
+                    "internalLinkCount",
+                    "externalLinkCount",
+                    "schemaTypes",
+                    "technicalSeoScore",
+                    "geoReadinessScore",
+                    "missingSubtopicsCount",
+                    "missingKeywordsCount",
+                    "missingSchemasCount"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "recordType": { "label": "Record Type", "format": "text" },
+                    "role": { "label": "Role", "format": "text" },
+                    "url": { "label": "URL", "format": "link" },
+                    "statusCode": { "label": "HTTP", "format": "number" },
+                    "title": { "label": "Title", "format": "text" },
+                    "wordCount": { "label": "Words", "format": "number" },
+                    "h2Count": { "label": "H2s", "format": "number" },
+                    "internalLinkCount": { "label": "Int. Links", "format": "number" },
+                    "externalLinkCount": { "label": "Ext. Links", "format": "number" },
+                    "schemaTypes": { "label": "Schemas", "format": "array" },
+                    "technicalSeoScore": { "label": "SEO Score", "format": "number" },
+                    "geoReadinessScore": { "label": "GEO Score", "format": "number" },
+                    "missingSubtopicsCount": { "label": "Missing Topics", "format": "number" },
+                    "missingKeywordsCount": { "label": "Missing Keywords", "format": "number" },
+                    "missingSchemasCount": { "label": "Missing Schemas", "format": "number" }
+                }
+            }
+        }
+    }
+}

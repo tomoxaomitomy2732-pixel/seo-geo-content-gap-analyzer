@@ -1,0 +1,85 @@
+{
+    "title": "Competitor Content Gap & SEO/GEO Structure Analyzer Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "targetUrl": {
+            "title": "Target Page URL (Optional)",
+            "type": "string",
+            "description": "Your own page URL to benchmark against competitors. Leave empty to run in Blueprint Mode and generate a consensus SEO/GEO outline for a brand-new page.",
+            "editor": "textfield",
+            "prefill": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+        },
+        "competitorUrls": {
+            "title": "Competitor Page URLs",
+            "type": "array",
+            "description": "List of 1 to 25 competing page URLs (e.g., top SERP results for your target keyword).",
+            "editor": "stringList",
+            "minItems": 1,
+            "maxItems": 25,
+            "prefill": [
+                "https://moz.com/learn/seo/what-is-seo",
+                "https://yoast.com/what-is-seo/",
+                "https://ahrefs.com/seo"
+            ]
+        },
+        "targetKeyword": {
+            "title": "Target Keyword (Optional)",
+            "type": "string",
+            "description": "Primary keyword or topic you want to rank for. Used to check title/H1/intro optimization and annotate the content brief.",
+            "editor": "textfield",
+            "prefill": "seo guide"
+        },
+        "checkGeoFiles": {
+            "title": "Check GEO Files (robots.txt, llms.txt & llms-full.txt)",
+            "type": "boolean",
+            "description": "Checks each unique domain's /robots.txt (AI crawler permissions like GPTBot, ClaudeBot, PerplexityBot), /llms.txt, and /llms-full.txt.",
+            "default": true
+        },
+        "checkBrokenLinks": {
+            "title": "Check Broken Links (Optional HEAD Sample)",
+            "type": "boolean",
+            "description": "Optionally runs concurrent lightweight HEAD checks on up to 15 unique content links per page to flag broken (4xx/5xx) internal and external links.",
+            "default": false
+        },
+        "includePageDetails": {
+            "title": "Include Individual Page Records in Dataset",
+            "type": "boolean",
+            "description": "If enabled, pushes individual page analysis items alongside the main content gap summary record in the dataset.",
+            "default": true
+        },
+        "includeMarkdownBrief": {
+            "title": "Generate Markdown Content Brief",
+            "type": "boolean",
+            "description": "Generates a clean, actionable Markdown brief saved to Key-Value Store (CONTENT_GAP_BRIEF.md) and embedded in the summary output.",
+            "default": true
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrent Requests",
+            "type": "integer",
+            "description": "Maximum number of concurrent HTTP requests.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 15
+        },
+        "timeoutSeconds": {
+            "title": "Request Timeout (Seconds)",
+            "type": "integer",
+            "description": "Per-URL HTTP timeout in seconds.",
+            "default": 20,
+            "minimum": 5,
+            "maximum": 60
+        },
+        "topKeywordsLimit": {
+            "title": "Max Gap Keywords to Return",
+            "type": "integer",
+            "description": "Maximum number of missing/underused competitor keywords and phrases to include in the report.",
+            "default": 30,
+            "minimum": 5,
+            "maximum": 100
+        }
+    },
+    "required": [
+        "competitorUrls"
+    ]
+}

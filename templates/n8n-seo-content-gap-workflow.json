@@ -1,0 +1,119 @@
+{
+  "name": "Automated SEO & GEO Competitor Content Gap Brief (Apify + LLM)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "SEO & GEO Competitor Content Gap Brief",
+        "formDescription": "Enter your target URL (optional) and competitor URLs to generate an automated SEO/GEO content gap brief.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Target Keyword",
+              "placeholder": "e.g., technical seo checklist",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your Target URL (optional)",
+              "placeholder": "https://yourdomain.com/article"
+            },
+            {
+              "fieldLabel": "Competitor URLs (one per line)",
+              "fieldType": "textarea",
+              "placeholder": "https://competitor1.com/guide\nhttps://competitor2.com/guide\nhttps://competitor3.com/guide",
+              "requiredField": true
+            }
+          ]
+        }
+      },
+      "id": "form-trigger-1",
+      "name": "SEO Brief Input Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const keyword = ($json['Target Keyword'] || '').trim();\nconst targetUrl = ($json['Your Target URL (optional)'] || '').trim();\nconst rawUrls = ($json['Competitor URLs (one per line)'] || '').split(/\\r?\\n/)\n  .map(u => u.trim())\n  .filter(Boolean);\n\nreturn [{\n  json: {\n    targetUrl: targetUrl || null,\n    competitorUrls: rawUrls,\n    targetKeyword: keyword || null,\n    checkGeoFiles: true,\n    checkBrokenLinks: false,\n    includePageDetails: false,\n    includeMarkdownBrief: true,\n    topKeywordsLimit: 30\n  }\n}];"
+      },
+      "id": "code-prep-2",
+      "name": "Prepare Apify Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/YOUR_APIFY_USERNAME~seo-geo-content-gap-analyzer/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-3",
+      "name": "Run Apify Content Gap & GEO Analyzer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const summary = Array.isArray($json) ? $json[0] : $json;\nconst brief = summary.markdownBrief || '';\nconst missingTopics = (summary.missingSubtopics || []).map(t => `- ${t.representativeHeading} (${t.coveragePct}% of competitors)`).join('\\n');\nconst missingKws = (summary.keywordGaps || []).slice(0, 15).map(k => k.term).join(', ');\n\nconst llmPrompt = [\n  `You are a senior Technical SEO & GEO (AI Search) content strategist.`,\n  `Target keyword: ${summary.targetKeyword || 'N/A'}`,\n  `Mode: ${summary.mode}`,\n  `\\nUse the structured competitor gap report below to produce:`,\n  `1. An improved H1/H2/H3 outline closing every missing competitor subtopic.`,\n  `2. A concise 50-word Answer-First introduction optimized for AI search citation.`,\n  `3. Ready-to-paste JSON-LD FAQPage schema answering the mined competitor questions.`,\n  `\\n--- MISSING SUBTOPICS ---\\n${missingTopics || 'None'}`,\n  `\\n--- TOP MISSING KEYWORDS ---\\n${missingKws || 'None'}`,\n  `\\n--- FULL MARKDOWN GAP BRIEF ---\\n${brief}`\n].join('\\n');\n\nreturn [{\n  json: {\n    targetUrl: summary.targetUrl,\n    targetKeyword: summary.targetKeyword,\n    technicalSeoScore: summary.technicalSeoScore,\n    geoReadinessScore: summary.geoReadinessScore,\n    missingSubtopicsCount: summary.missingSubtopicsCount,\n    missingKeywordsCount: summary.missingKeywordsCount,\n    markdownBrief: brief,\n    llmRewritePrompt: llmPrompt\n  }\n}];"
+      },
+      "id": "code-prompt-4",
+      "name": "Build LLM Rewrite Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "SEO Brief Input Form": {
+      "main": [
+        [
+          {
+            "node": "Prepare Apify Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Apify Payload": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Content Gap & GEO Analyzer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Content Gap & GEO Analyzer": {
+      "main": [
+        [
+          {
+            "node": "Build LLM Rewrite Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

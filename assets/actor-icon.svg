@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="20" y="20" width="472" height="472" rx="92" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="6"/>
+
+  <!-- Competitor bars & gap highlight -->
+  <rect x="92" y="268" width="58" height="132" rx="14" fill="#334155"/>
+  <rect x="174" y="204" width="58" height="196" rx="14" fill="#475569"/>
+  <rect x="256" y="148" width="58" height="252" rx="14" fill="#6366F1"/>
+  <!-- Highlighted Target + Gap Arrow -->
+  <rect x="338" y="108" width="82" height="292" rx="16" fill="url(#accent)"/>
+
+  <!-- Nodes representing internal/external links & GEO graph -->
+  <circle cx="121" cy="212" r="16" fill="#38BDF8"/>
+  <circle cx="203" cy="152" r="16" fill="#818CF8"/>
+  <circle cx="285" cy="108" r="18" fill="#10B981"/>
+  <path d="M135 202L189 162M217 144L269 116" stroke="#E2E8F0" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Check / Sparkle inside target bar -->
+  <path d="M362 246L376 260L402 228" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

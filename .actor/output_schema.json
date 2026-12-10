@@ -1,0 +1,21 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Competitor Content Gap & SEO/GEO Analyzer Output",
+    "properties": {
+        "dataset": {
+            "type": "string",
+            "title": "Structured JSON Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "reportJson": {
+            "type": "string",
+            "title": "Full Gap Report (JSON)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CONTENT_GAP_REPORT.json"
+        },
+        "markdownBrief": {
+            "type": "string",
+            "title": "Actionable Content Gap Brief (Markdown)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CONTENT_GAP_BRIEF.md"
+        }
+    }
+}
