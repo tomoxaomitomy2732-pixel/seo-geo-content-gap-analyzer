@@ -89,6 +89,13 @@ async def main() -> None:
                 content_type="text/markdown; charset=utf-8",
             )
 
+        if result.html_report:
+            await Actor.set_value(
+                "CONTENT_GAP_REPORT.html",
+                result.html_report,
+                content_type="text/html; charset=utf-8",
+            )
+
         Actor.log.info(
             f"Completed analysis: {result.report.analyzed_competitors} competitor(s) analyzed, "
             f"{result.report.missing_subtopics_count} subtopic gap(s), "

@@ -3,7 +3,7 @@
     "name": "seo-geo-content-gap-analyzer",
     "title": "Competitor Content Gap & SEO/GEO Structure Analyzer",
     "description": "Lightweight async SEO & AI Search (GEO) competitor content gap analyzer. Compares your URL against top competitors to uncover missing H2/H3 subtopics, consensus keywords, Schema.org gaps, formatting benchmarks, and LLM-ready content briefs. Ideal for SEO teams, n8n/Make automations, and MCP AI Agents.",
-    "version": "0.1",
+    "version": "0.2",
     "meta": {
         "templateId": "python-empty"
     },

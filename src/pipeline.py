@@ -11,6 +11,7 @@ from .analyzer import analyze_content_gap
 from .brief import render_markdown_brief
 from .extractor import extract_page_analysis
 from .fetcher import AsyncPageFetcher
+from .html_report import render_html_report
 from .models import ActorInput, ContentGapReport, PageAnalysis
 
 
@@ -20,6 +21,7 @@ class PipelineResult:
     competitors: list[PageAnalysis]
     report: ContentGapReport
     markdown_brief: str | None
+    html_report: str | None
 
 
 async def run_analysis_pipeline(
@@ -92,9 +94,16 @@ async def run_analysis_pipeline(
         )
         report.markdown_brief = brief
 
+    html_dashboard = render_html_report(
+        report,
+        target=target_page,
+        competitors=competitor_pages,
+    )
+
     return PipelineResult(
         target=target_page,
         competitors=competitor_pages,
         report=report,
         markdown_brief=brief,
+        html_report=html_dashboard,
     )

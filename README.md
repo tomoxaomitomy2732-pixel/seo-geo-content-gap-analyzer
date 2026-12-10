@@ -2,7 +2,9 @@
 
 **Uncover exactly what top-ranking competitor pages cover that your page is missing — across Content Gaps, AI Search (GEO) Readiness, Schema.org, and Internal/External Links — in seconds, with zero browser overhead.**
 
-Built for **SEO teams, programmatic SEO (pSEO) builders, n8n/Make automation workflows, and AI Agents (MCP-ready)**. Pass your target URL (optional) and 1–25 competing URLs to receive a clean structured JSON dataset plus an executive-ready **Markdown Content Gap Brief**.
+Built for **SEO teams, programmatic SEO (pSEO) builders, n8n/Make automation workflows, and AI Agents (MCP-ready)**. Pass your target URL (optional) and 1–25 competing URLs to receive a **self-contained visual HTML/PDF Dashboard**, a clean **structured JSON dataset**, and an executive-ready **Markdown Content Gap Brief**.
+
+![Competitor Content Gap, GEO & Link Intelligence Dashboard Preview](https://raw.githubusercontent.com/tomoxaomitomy2732-pixel/seo-geo-content-gap-analyzer/main/assets/report-preview.png)
 
 ---
 
@@ -109,8 +111,9 @@ Click **Start** with the pre-filled defaults to run a live benchmark in ~3 secon
 ```
 
 ### Key-Value Store Outputs
-- `CONTENT_GAP_REPORT.json`: Complete structured JSON report for programmatic use.
-- `CONTENT_GAP_BRIEF.md`: Clean, ready-to-read Markdown brief that you can hand to writers or paste directly into an LLM prompt.
+- **`CONTENT_GAP_REPORT.html`**: Self-contained interactive **Visual Dashboard Report** (inline SVG charts, 5-pillar GEO matrix, link intelligence, and 1-click **Print / Save PDF** for client deliverables).
+- **`CONTENT_GAP_REPORT.json`**: Complete structured JSON report for programmatic use, n8n/Make, and MCP AI Agents.
+- **`CONTENT_GAP_BRIEF.md`**: Clean, ready-to-read Markdown brief that you can hand to writers or paste directly into an LLM prompt.
 
 ---
 

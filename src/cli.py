@@ -67,6 +67,7 @@ async def _run_cli(args: argparse.Namespace) -> None:
     report_path = out_dir / "CONTENT_GAP_REPORT.json"
     pages_path = out_dir / "PAGES_DETAIL.json"
     brief_path = out_dir / "CONTENT_GAP_BRIEF.md"
+    html_path = out_dir / "CONTENT_GAP_REPORT.html"
 
     report_payload = result.report.model_dump(by_alias=True)
     report_path.write_text(
@@ -85,6 +86,8 @@ async def _run_cli(args: argparse.Namespace) -> None:
 
     if result.markdown_brief:
         brief_path.write_text(result.markdown_brief, encoding="utf-8")
+    if result.html_report:
+        html_path.write_text(result.html_report, encoding="utf-8")
 
     print(f"Mode: {result.report.mode}")
     print(
@@ -97,6 +100,8 @@ async def _run_cli(args: argparse.Namespace) -> None:
     print(f"Saved JSON report: {report_path.resolve()}")
     if result.markdown_brief:
         print(f"Saved MD brief:    {brief_path.resolve()}")
+    if result.html_report:
+        print(f"Saved HTML report: {html_path.resolve()}")
 
 
 def main() -> None:

@@ -91,3 +91,11 @@ async def test_full_pipeline_end_to_end_and_markdown_brief(
     assert "## 6. AI Search (GEO) Readiness Analysis" in result.markdown_brief
     assert "## 7. Internal & External Link Intelligence" in result.markdown_brief
     assert "## 8. Recommended SEO/GEO Content Outline" in result.markdown_brief
+
+    # Verify self-contained interactive HTML visual dashboard
+    assert result.html_report is not None
+    assert "<!doctype html>" in result.html_report
+    assert "Target vs. Competitor Median Benchmark" in result.html_report
+    assert "AI Search (GEO) Readiness Matrix" in result.html_report
+    assert "Internal &amp; External Link Intelligence" in result.html_report
+    assert "<svg" in result.html_report

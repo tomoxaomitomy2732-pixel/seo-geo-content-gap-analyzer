@@ -1,7 +1,12 @@
 {
     "actorOutputSchemaVersion": 1,
-    "title": "Competitor Content Gap & SEO/GEO Analyzer Output",
+    "title": "Competitor Content Gap, GEO & Link Analyzer Output",
     "properties": {
+        "visualReport": {
+            "type": "string",
+            "title": "Visual Dashboard Report (Interactive HTML / Print PDF)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CONTENT_GAP_REPORT.html"
+        },
         "dataset": {
             "type": "string",
             "title": "Structured JSON Dataset",
