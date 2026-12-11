@@ -127,8 +127,9 @@ Import the ready-made workflow template (`templates/n8n-seo-content-gap-workflow
 Connect Apify's MCP Server and ask your AI assistant:
 > *"Run the Competitor Content Gap & SEO/GEO Structure Analyzer on my URL `https://mysite.com/guide` against these 5 competitor URLs, then draft the missing H2 sections and JSON-LD FAQPage schema."*
 
-### 3. Pair with Our Companion Site Audit Actor
-Not sure *which* pages on your site need a content refresh first? Run **[SEO Keyword Cannibalization & Content Decay Auditor](https://apify.com/shui000/seo-cannibalization-content-decay-auditor)** on your XML sitemap to pinpoint decaying posts and overlapping articles (`KEEP / REFRESH / MERGE / PRUNE`), then feed your top `REFRESH` URLs into this Actor to beat current SERP winners!
+### 3. Complete Your 3-Step Automated SEO/GEO Suite
+- **Find Which Pages Need Refreshing First**: Run **[SEO Keyword Cannibalization & Content Decay Auditor](https://apify.com/shui000/seo-cannibalization-content-decay-auditor)** on your XML sitemap to pinpoint decaying posts and overlapping articles (`KEEP / REFRESH / MERGE / PRUNE`), then feed your top `REFRESH` URLs into this Actor.
+- **Scale Competitor pSEO Templates**: Run **[Competitor Programmatic SEO (pSEO) Architecture Template Mapper](https://apify.com/shui000/seo-pseo-architecture-template-mapper)** to reverse-engineer competitor sitemap URL families, Title/H1 formulas, and unexploited pSEO archetypes.
 
 ---
 
