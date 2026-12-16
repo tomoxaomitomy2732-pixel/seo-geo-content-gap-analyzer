@@ -1,39 +1,22 @@
-# Competitor Content Gap, GEO & Link Structure Analyzer
+# SEO Content Gap Analyzer & Competitor Brief Generator
 
-**Uncover exactly what top-ranking competitor pages cover that your page is missing — across Content Gaps, AI Search (GEO) Readiness, Schema.org, and Internal/External Links — in seconds, with zero browser overhead.**
+**Which section is missing from your article?** Compare one page with competitor URLs you supply. Export a Markdown brief with suggested headings, keyword gaps and links to the pages behind each finding. Omit the target URL to plan a new article.
 
-Built for **SEO teams, programmatic SEO (pSEO) builders, n8n/Make automation workflows, and AI Agents (MCP-ready)**. Pass your target URL (optional) and 1–25 competing URLs to receive a **self-contained visual HTML/PDF Dashboard**, a clean **structured JSON dataset**, and an executive-ready **Markdown Content Gap Brief**.
+[Run on Apify](https://apify.com/shui000/seo-geo-content-gap-analyzer) · [View sample output](https://github.com/tomoxaomitomy2732-pixel/actor-examples/blob/main/content_gap-result.json) · [Copy sample input](https://github.com/tomoxaomitomy2732-pixel/actor-examples/blob/main/content_gap-input.json)
 
-![Competitor Content Gap, GEO & Link Intelligence Dashboard Preview](https://raw.githubusercontent.com/tomoxaomitomy2732-pixel/seo-geo-content-gap-analyzer/main/assets/report-preview.png)
+## What a saved run found
 
----
+A saved comparison of Google’s SEO Starter Guide with Moz, Yoast and Ahrefs flagged **Optimize on-page SEO**. Two of the three competitors used related headings. Check [Moz](https://moz.com/learn/seo/what-is-seo) and [Yoast](https://yoast.com/what-is-seo/) for context. If the target already explains the topic under a different heading, skip the suggestion.
 
-## What Makes This Actor Different?
+![Example dashboard for SEO Content Gap Analyzer & Competitor Brief Generator](https://raw.githubusercontent.com/tomoxaomitomy2732-pixel/seo-geo-content-gap-analyzer/main/assets/report-preview.png)
 
-Most SEO tools only audit one URL in isolation, or dump raw HTML/Markdown that still forces you into hours of spreadsheet work. This Actor performs **end-to-end cross-competitor gap intelligence** in a single fast, low-memory HTTP run:
+## Try the example
 
-1. **Missing H2/H3 Subtopic Clusters**: Clusters semantically similar competitor headings across SERP winners to pinpoint high-consensus sections your page lacks.
-2. **Consensus Keyword & Entity Gaps**: Extracts 1–3 gram domain terms with competitor coverage %, median frequency, and heading presence — filtering out generic web boilerplate.
-3. **Deep AI Search / GEO Readiness Matrix**: Benchmarks every page across 5 GEO pillars (0–100):
-   - AI crawler rules in `/robots.txt` (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `Bytespider`)
-   - `/llms.txt`, `/llms-full.txt`, and XML Sitemap discovery signals
-   - Semantic HTML structure (`<main>`/`<article>`, heading hierarchy, tables, lists, FAQs)
-   - Citability signals (Answer-First intro detection, factual/stat density per 1,000 words)
-   - E-E-A-T trust signals (author metadata, `datePublished` / `dateModified`, Schema.org entities)
-4. **Internal & External Link Intelligence**:
-   - Unique internal URLs, internal link density per 1,000 words, generic/empty anchor ratio (`"read more"`, `"click here"`), and competitor internal hub directories (`/blog/`, `/learn/`, `/docs/`).
-   - External dofollow/nofollow/sponsored split, unique external domains, authority source citations (`.gov`, `.edu`, `developers.google.com`, `schema.org`, `wikipedia.org`, etc.), and **shared external domains cited by competitors that your page is missing**.
-   - Optional lightweight broken-link `HEAD` sampling (`checkBrokenLinks: true`, disabled by default for maximum speed).
-5. **Schema.org (JSON-LD) Comparison**: Compares top-level and `@graph` JSON-LD types (`Article`, `FAQPage`, `HowTo`, `BreadcrumbList`, `Product`, `Organization`, etc.) across competitors.
-6. **Two Operating Modes**:
-   - **Gap Analysis Mode** (`targetUrl` + `competitorUrls`): Benchmarks your existing page and generates a prioritized fix list.
-   - **Content Blueprint Mode** (`competitorUrls` only): Generates a consensus SEO/GEO content outline and mined competitor FAQ list for writing a brand-new ranking page from scratch.
+1. In Apify, open **Input** and switch to JSON. Paste the example below.
+2. Check the pricing and set a spending limit before starting. Live results depend on which public pages respond.
+3. Open `missingSubtopics` in the summary. Use `coveragePct` to sort suggestions and `sourceUrls` to check them. For an editor, download the Markdown brief.
 
----
-
-## Input Example
-
-Click **Start** with the pre-filled defaults to run a live benchmark in ~3 seconds, or customize via API / n8n / MCP:
+**Example cost** — 4 analyzed pages × $0.005 + 1 report × $0.02 = **$0.04**. This assumes the listed events complete. See the Pricing tab for current rates.
 
 ```json
 {
@@ -44,111 +27,27 @@ Click **Start** with the pre-filled defaults to run a live benchmark in ~3 secon
     "https://ahrefs.com/seo"
   ],
   "targetKeyword": "seo guide",
-  "checkGeoFiles": true,
-  "checkBrokenLinks": false,
-  "includePageDetails": true,
+  "includePageDetails": false,
   "includeMarkdownBrief": true,
-  "topKeywordsLimit": 30
+  "checkBrokenLinks": false
 }
 ```
 
----
+## Read the output
 
-## Sample Output (Summary JSON Record)
+| File or view | When to use it |
+| --- | --- |
+| `CONTENT_GAP_REPORT.html` | Review the dashboard or print it to PDF. |
+| `CONTENT_GAP_BRIEF.md` | Share the findings with an editor when brief generation is enabled. |
+| `CONTENT_GAP_REPORT.json` | Inspect the full structured report. |
+| Dataset | Export rows to CSV or JSON for further analysis. |
 
-```json
-{
-  "recordType": "summary",
-  "mode": "gap_analysis",
-  "targetUrl": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
-  "targetKeyword": "seo guide",
-  "analyzedCompetitors": 3,
-  "technicalSeoScore": 93,
-  "geoReadinessScore": 71,
-  "missingSubtopicsCount": 2,
-  "missingKeywordsCount": 25,
-  "missingSchemasCount": 7,
-  "priorityActions": [
-    {
-      "priority": "high",
-      "category": "subtopics",
-      "title": "Add 2 missing competitor subtopic(s)",
-      "recommendation": "Prioritize adding H2/H3 sections covering: Optimize on-page SEO, What is SEO and how does it work?."
-    },
-    {
-      "priority": "medium",
-      "category": "geo",
-      "title": "Strengthen AI Search (GEO) citability & E-E-A-T signals",
-      "recommendation": "Domain lacks /llms.txt (competitor adoption: 33%); Missing published/modified date signal (67% of competitors expose freshness dates)."
-    },
-    {
-      "priority": "medium",
-      "category": "links",
-      "title": "Optimize internal & external link profile",
-      "recommendation": "Low internal link density (10.3/1k words vs competitor median 31.1/1k words)."
-    }
-  ],
-  "geoSummary": {
-    "targetGeoScore": 71,
-    "competitorMedianGeoScore": 72.0,
-    "llmsTxtAdoptionPct": 33.3,
-    "dateSignalAdoptionPct": 66.7
-  },
-  "linkSummary": {
-    "targetInternalLinksPer1000Words": 10.3,
-    "competitorMedianInternalLinksPer1000Words": 31.1,
-    "targetAuthorityCitations": 4,
-    "commonInternalSections": { "/seo/": 110, "/learn/": 30, "/blog/": 12 }
-  },
-  "recommendedOutline": {
-    "recommendedWordCountMin": 1850,
-    "recommendedWordCountMax": 2450,
-    "recommendedH2Count": 11,
-    "suggestedH2Sections": ["Optimize on-page SEO", "What is SEO and how does it work?"],
-    "suggestedFaqQuestions": ["What is SEO and how does it work?", "Why is SEO important?"]
-  }
-}
-```
+## Scope and limits
 
-### Key-Value Store Outputs
-- **`CONTENT_GAP_REPORT.html`**: Self-contained interactive **Visual Dashboard Report** (inline SVG charts, 5-pillar GEO matrix, link intelligence, and 1-click **Print / Save PDF** for client deliverables).
-- **`CONTENT_GAP_REPORT.json`**: Complete structured JSON report for programmatic use, n8n/Make, and MCP AI Agents.
-- **`CONTENT_GAP_BRIEF.md`**: Clean, ready-to-read Markdown brief that you can hand to writers or paste directly into an LLM prompt.
+Enter 1–25 competing article URLs. The Actor does not look up search rankings. The comparison also covers Schema.org types, link patterns and AI crawler signals. GEO scores are heuristics and do not predict citations.
 
----
+The Actor reads public HTML. JavaScript-only content and blocked pages can leave gaps. Inspect failures before acting on the results.
 
-## Use with n8n, Make, or AI Agents (MCP)
+## Automate the next step
 
-### 1. n8n Automation Workflow
-Import the ready-made workflow template (`templates/n8n-seo-content-gap-workflow.json`) into n8n to automate:
-**Form / Webhook Trigger → Run This Apify Actor → Fetch `CONTENT_GAP_BRIEF.md` → Send to OpenAI / Claude to Draft an Optimized Rewrite Outline.**
-
-### 2. Model Context Protocol (MCP) for Claude / Cursor / AI Agents
-Connect Apify's MCP Server and ask your AI assistant:
-> *"Run the Competitor Content Gap & SEO/GEO Structure Analyzer on my URL `https://mysite.com/guide` against these 5 competitor URLs, then draft the missing H2 sections and JSON-LD FAQPage schema."*
-
-### 3. Complete Your 3-Step Automated SEO/GEO Suite
-- **Find Which Pages Need Refreshing First**: Run **[SEO Keyword Cannibalization & Content Decay Auditor](https://apify.com/shui000/seo-cannibalization-content-decay-auditor)** on your XML sitemap to pinpoint decaying posts and overlapping articles (`KEEP / REFRESH / MERGE / PRUNE`), then feed your top `REFRESH` URLs into this Actor.
-- **Scale Competitor pSEO Templates**: Run **[Competitor Programmatic SEO (pSEO) Architecture Template Mapper](https://apify.com/shui000/seo-pseo-architecture-template-mapper)** to reverse-engineer competitor sitemap URL families, Title/H1 formulas, and unexploited pSEO archetypes.
-
----
-
-## Transparent Pay-Per-Event Pricing
-
-- **`page-analyzed`** (Primary): Charged once per successfully fetched & analyzed URL (target + competitors).
-- **`gap-report-generated`**: Charged once when the full competitor gap report and Markdown brief are generated.
-
-Unreachable or failed URLs are **never charged**. Pure async HTTP + `lxml` execution keeps compute usage tiny and runs fast.
-
----
-
-## FAQ
-
-**Does this Actor require expensive proxies or headless Chrome?**
-No. It uses lightweight async HTTP and `lxml` parsing specifically tuned for public editorial, documentation, and landing pages, keeping runtime to a few seconds.
-
-**Can I use it before writing a page (when I don't have a target URL yet)?**
-Yes — leave `targetUrl` empty to run in **Content Blueprint Mode**. It analyzes all competitor URLs and returns target word count range, consensus H2 sections, core keywords, Schema.org types, and mined FAQ questions.
-
-**What if one competitor URL times out or returns 404?**
-The Actor skips failed URLs gracefully, reports them in `failedUrls`, computes benchmarks from all remaining pages, and does not charge for failed pages.
+For n8n, review the [example workflow](https://github.com/tomoxaomitomy2732-pixel/seo-geo-content-gap-analyzer/tree/main/templates) and add your own credentials before use. Start with a manual run. The [example library](https://github.com/tomoxaomitomy2732-pixel/actor-examples) also includes offline previews for job monitoring, Shopify alerts and company research.
