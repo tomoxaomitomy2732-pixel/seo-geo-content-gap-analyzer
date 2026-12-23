@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 from urllib.parse import urlparse
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 def _to_camel(snake: str) -> str:
@@ -48,6 +49,36 @@ class ActorInput(CamelModel):
     max_concurrency: int = Field(default=5, ge=1, le=15)
     timeout_seconds: int = Field(default=20, ge=5, le=60)
     top_keywords_limit: int = Field(default=30, ge=5, le=100)
+
+    @model_validator(mode="before")
+    @classmethod
+    def pasted_results(cls, data):
+        if not isinstance(data, dict) or not data.get("pastedLinks"):
+            return data
+        text = data["pastedLinks"]
+        if not isinstance(text, str) or len(text) > 12000:
+            raise ValueError("Paste at most 12000 characters")
+        if not text.strip():
+            return data
+        urls = []
+        target = str(data.get("targetUrl") or data.get("target_url") or "").strip()
+        if target:
+            target = _normalize_url(target).split("#")[0].rstrip("/")
+        for line in text.splitlines():
+            match = re.search(r"https?://[^\s<>\"']+", line)
+            if not match:
+                continue
+            url = match.group().split("#")[0].rstrip(".,;")
+            if "](" in line and url.endswith(")"):
+                url = url[:-1]
+            parsed = urlparse(url)
+            if not parsed.hostname or parsed.username or parsed.password:
+                raise ValueError("Use public article URLs without credentials")
+            if url.rstrip("/") != target and url not in urls:
+                urls.append(url)
+        if not urls:
+            raise ValueError("Paste at least one different public article link")
+        return {**data, "competitorUrls": urls}
 
     @field_validator("target_url", mode="before")
     @classmethod

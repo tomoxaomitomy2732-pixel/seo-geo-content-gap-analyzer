@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from .models import ActorInput
 from .pipeline import run_analysis_pipeline
+from .review_csv import review_csv
 
 # Pay-per-event names (configure matching prices in Apify Console -> Monetize -> Pay-per-event)
 EVENT_PAGE_ANALYZED = "page-analyzed"
@@ -64,6 +65,11 @@ async def main() -> None:
         # 1. Push summary report first so Dataset Overview & API consumers see it immediately
         summary_dict = result.report.model_dump(by_alias=True, exclude_none=False)
         await Actor.push_data(summary_dict)
+        await Actor.set_value(
+            "EDITORIAL_QUEUE.csv",
+            review_csv(summary_dict),
+            content_type="text/csv; charset=utf-8",
+        )
 
         # 2. Optionally push individual page diagnostics
         if actor_input.include_page_details:

@@ -10,17 +10,21 @@
             "editor": "textfield",
             "prefill": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
         },
+        "pastedLinks": {
+            "title": "Paste competitor links or search results (optional)",
+            "type": "string",
+            "editor": "textarea",
+            "description": "Overrides the article list below. Include one public article link per line with https://. The first link on each line is used. Remove tracking redirects. Up to 25 unique links and 12000 characters."
+        },
         "competitorUrls": {
-            "title": "Competitor Page URLs",
+            "title": "Competitor articles (or paste links above)",
             "type": "array",
-            "description": "List of 1 to 25 competing page URLs (e.g., top SERP results for your target keyword).",
+            "description": "Use this list when the paste box is blank. Supply 1 to 25 article URLs. No automatic Google search.",
             "editor": "stringList",
-            "minItems": 1,
             "maxItems": 25,
             "prefill": [
                 "https://moz.com/learn/seo/what-is-seo",
-                "https://yoast.com/what-is-seo/",
-                "https://ahrefs.com/seo"
+                "https://yoast.com/what-is-seo/"
             ]
         },
         "targetKeyword": {
@@ -78,8 +82,5 @@
             "minimum": 5,
             "maximum": 100
         }
-    },
-    "required": [
-        "competitorUrls"
-    ]
+    }
 }

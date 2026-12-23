@@ -99,3 +99,18 @@ async def test_full_pipeline_end_to_end_and_markdown_brief(
     assert "AI Search (GEO) Readiness Matrix" in result.html_report
     assert "Internal &amp; External Link Intelligence" in result.html_report
     assert "<svg" in result.html_report
+
+    import csv
+    import io
+    from src.review_csv import review_csv
+    data = review_csv(result.report.model_dump(by_alias=True)).decode("utf-8-sig")
+    rows = list(csv.reader(io.StringIO(data)))
+    assert len(rows) > 1
+    assert all(len(row) == len(rows[0]) for row in rows)
+
+
+def test_safe_spreadsheet_text():
+    from src.review_csv import cell
+    assert cell(" =1") == "' =1"
+    assert cell(["a","b"]) == "a | b"
+    assert cell(0) == 0

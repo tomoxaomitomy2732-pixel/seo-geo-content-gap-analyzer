@@ -2,6 +2,11 @@
     "actorOutputSchemaVersion": 1,
     "title": "Competitor Content Gap, GEO & Link Analyzer Output",
     "properties": {
+        "reviewCsv": {
+            "type": "string",
+            "title": "Content brief (CSV)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/EDITORIAL_QUEUE.csv"
+        },
         "visualReport": {
             "type": "string",
             "title": "Visual Dashboard Report (Interactive HTML / Print PDF)",
